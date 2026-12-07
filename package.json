@@ -1,0 +1,27 @@
+{
+  "name": "profile-aii",
+  "private": true,
+  "description": "OEAPI profile for AII: overlays, generated specification and documentation site",
+  "scripts": {
+    "build:spec": "node scripts/build-profile.mjs profile-aii",
+    "watch:spec": "node --watch-path=profile-aii/source --watch-path=profile-aii/profile.yaml scripts/build-profile.mjs profile-aii",
+    "dev": "npm run build:spec && zudoku dev",
+    "build": "npm run build:spec && zudoku build",
+    "preview": "zudoku preview",
+    "lint": "npm run build:spec && redocly lint profile-aii/generated/spec.yaml --config base/oeapi/redocly.yaml"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "rehype-raw": "^7.0.0",
+    "zudoku": "^0.69.3"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "type": "module"
+}

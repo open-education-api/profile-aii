@@ -1,5 +1,13 @@
 properties:
+  validFrom: null     # removes the property
+  validTo: null
+  coordinators: null
+  coordinatorIds: null
+  aiiLevel:           # new attribute
+    description: Level of the course in the AII context.
+    type: string
+    example: "EQF-6"
   consumer:
     allOf:
       - $ref: './Consumer.yaml'
-      - $ref: '../consumers/consumer-example/CourseConsumerExample.yaml'
+      - $ref: '../consumers/consumer-aii/consumer.yaml'

@@ -1,0 +1,179 @@
+type: object
+required:
+  - consumerKey
+  - educationOffererCode
+description: AII add-on attributes to a programme
+properties:
+  consumerKey:
+    type: string
+    description: The key of the AII consumer.
+    const: consumer-aii
+    example: consumer-aii
+  admissionRequirementRules:
+    type: 
+      - array
+      - 'null'
+    description: |
+      a list of requirement rules that are used for enrolment into a programme
+    example:
+      - type: additional_requirements
+        description:
+          - language: en-GB
+            value: Students need to be proficient in English to at least level C1
+        ruleValue: "C2"
+        validFrom: "2025-09-01T09:00:00+01:00"
+        validTo: "2025-09-01T09:00:00+01:00"
+      - type: student_allowed
+        ruleValue: "true"
+        validFrom: "2025-09-01T09:00:00+01:00"
+        validTo: "2025-09-01T09:00:00+01:00"
+    items:
+      type: object
+      description: |
+        admission requirement rules desccirbe all the rules that need to be checked for an admission to be completed.
+      properties:
+        type:
+          type:
+            - string
+            - 'null'
+          description: |
+            The sort of rule that will be checked, this facilitates the enrolment of a potential student and can be n early indicator wheter an enrolment can take place.         
+              - first_year_enrolment_allowed: Eerstejaarsinstrooom toegestaan
+              - higher_year_enrolment_allowed: Hogerejaarsinstrooom toegestaan
+              - student_allowed: Student toegestaan
+              - external_candidate_allowed: extraneus toegestaan 
+              - mode_of_study_change_allowed:	Opleidingsvorm (full-time, part-time, dual) is modeOfStudy in OEAPI. Added at programme level as offerings have no knowledge of eachother.
+              - teaching_language_change_allowed:	Wijziging voertaal toegestaan. Added at programme level as offerings have no knowledge of eachother.	
+              - additional_requirements: Aanvullende eisen
+              
+              Implementations may add further values beyond those listed above, provided they do not overlap in definition with existing values.
+          x-oeapi-extensible-enum:
+              - first_year_enrolment_allowed
+              - higher_year_enrolment_allowed
+              - student_allowed
+              - external_candidate_allowed
+              - mode_of_study_change_allowed
+              - teaching_language_change_allowed
+              - additional_requirements
+        description:
+          type:
+            - array
+            - 'null'
+          description: Especially when additional requirements are set the rule needs more clarification of the expected outcome
+          example:
+            - language: en-GB
+              value: Students need to be proficient in English to at least level C1
+          minItems: 1
+          items:
+            $ref: '../../schemas/LanguageTypedString.yaml'
+        ruleValue:
+          description: the expected outcome of the rule usually a yes or a no but also a text is allowed 
+          type: string
+        validFrom:
+          description: The first moment this rule is valid (inclusive).
+          type:
+            - string
+            - 'null'
+          format: date-time
+          example: "2025-09-01T09:00:00+01:00"
+        validTo:
+          description: The moment this rule ceases to be valid (e.g. exclusive).
+          type:
+            - string
+            - 'null'
+          format: date-time
+          example: "2025-09-01T09:00:00+01:00"
+  type:
+    type: string
+    description: |
+      The type determines what kind of RIO entity this Programme will be mapped to.
+    enum:
+      - programme
+      - variant
+      - cluster
+      - course
+      - private
+  educationOffererCode:
+    type: string
+    description: |
+      onderwijsaanbiedercode
+      Een betekenisloze identifier voor een onderwijsaanbieder in de Registratie Instellingen en Opleidingen.
+    pattern: ^(?:\d{3}A\d{3})$
+    example: 123A456
+  educationLocationCode:
+    type: string
+    description: |
+      the code of the locaiton where this education is registered in the Register for education an institutions.
+      DUTCH: onderwijslocatiecode
+      Een betekenisloze identifier voor een onderwijslocatie in de Registratie Instellingen en Opleidingen.
+    pattern: ^(?:\d{3}X\d{3})$
+    example: 123X456  
+  jointPartnerCodes:
+    type: array
+    items:
+      type: string
+      pattern: ^(?:\d{3}A\d{3})$
+    minItems: 1
+    description: |
+      samenwerkendeOnderwijsaanbiedercode
+      Code van de onderwijsaanbieder waarmee wordt samengewerkt OnderwijsaanbiederID-v01
+    example:
+      - 987A654
+  jointDegreeType:
+    type: string
+    description: |
+      - joint_programmes: are understood as an integrated curriculum coordinated and offered jointly by different higher education institutions from EHEA countries1, and leading to double/multiple degrees or a joint degree.
+      - double_degrees: Separate degrees awarded by higher education institutions offering the joint programme attesting the successful completion of this programme (if two degrees are awarded by two institutions, this is a ‘double degree’).
+      - multiple_degrees: Separate degrees awarded by higher education institutions offering the joint programme attesting the successful completion of this programme (if two degrees are awarded by two institutions, this is a ‘double degree’).
+      - joint_degree: A single document awarded by higher education institutions offering the joint programme and nationally acknowledged as the recognised award of the joint programme.
+
+    x-oeapi-extensible-enum:
+      - joint_programmes
+      - double_degrees
+      - multiple_degrees
+      - joint_degree
+  jointDegreeURL:
+    type:
+      - string
+      - 'null'
+    description: URL of the organisation's website
+    format: uri
+    maxLength: 2048
+    example: https://jointdeegree.example-university.fr
+  foreignPartners:
+    type: array
+    items:
+      type: string
+    minItems: 1
+    description: |
+      buitenlandsePartner
+      Beschrijving van de organisatie waarmee door een Nederlandse onderwijsbestuur wordt samengewerkt
+      bij het verzorgen van een Joint Degree.
+    example:
+      - Example University, Belgium
+  studyChoiceCheck:
+    type: string
+    description: |
+      studiekeuzecheck
+      Specificeert of er en zo ja hoe een controle op geschiktheid van een aankomend student voor deelname aan gekozen studie plaatsvindt.
+      - no_study_choice_check: GEEN_STUDIEKEUZE_CHECK			Geen studiekeuzecheck
+      - study_choice_check_available: STUDIEKEUZE_CHECK_VAN_TOEPASSING			Studiekeuzecheck van toepassing
+      - study_choice_check_mandatory: STUDIEKEUZE_CHECK_VERPLICHT			Studiekeuzecheck verplicht
+    enum:
+      - no_study_choice_check
+      - study_choice_check_available
+      - study_choice_check_mandatory
+  studyChoiceRemarks:
+    type:
+      - array
+      - 'null'
+    description: Additional information for how studycoice in handled
+    example:
+      - language: en-GB
+        value: Students applying after may 1st that have have used study choice are elligabel for enrolment but not guaranteed a place
+    minItems: 1
+    items:
+      $ref: '../../schemas/LanguageTypedString.yaml'
+
+  entryPhase:
+    $ref: './EntryPhaseConsumerAii.yaml'

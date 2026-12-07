@@ -1,0 +1,13 @@
+properties:
+  locations:
+    description: |
+      The expanded location objects and their relation for this programme.
+    type:
+      - array
+      - 'null'
+    items:
+      $ref: './Location.yaml'
+  consumer:
+    oneOf:
+      - $ref: '../consumers/consumer-aii/ProgrammeConsumerAii.yaml'
+      - type: 'null'

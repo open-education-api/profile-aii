@@ -1,0 +1,27 @@
+---
+title: Changelog
+---
+
+## Differences from the base OEAPI
+
+Keep this list in step with the overlays in `profile-aii/source/`.
+
+### Programme
+
+- Added the `consumer-aii` consumer with AII attributes (`consumers/consumer-aii/ProgrammeConsumerAii.yaml`). It started as a copy of the RIO V1 consumer and will diverge from it.
+
+### Course
+
+- `courseId`, `name`, `primaryCode` and `duration` are required.
+- `validFrom`, `validTo`, `coordinators` and `coordinatorIds` are removed.
+- Added `aiiLevel`.
+
+### Endpoints
+
+- `GET /courses/{courseId}`: the `expand` parameter is removed.
+
+## Versions
+
+### v1.0 (draft)
+
+- First version of the profile.

@@ -1,0 +1,334 @@
+---
+title: Examples
+---
+
+These examples show how an institution publishes its programmes (*opleidingen*) through this profile.
+The examples were validated against the profile specification when they were written.
+
+## Programme (opleiding)
+
+A full-time professional bachelor's programme at a fictional institution, Hogeschool Voorbeeld.
+
+```http
+GET /programmes/6f1c2a3b-4d5e-4f60-8a71-92b3c4d5e6f7?consumer=consumer-aii
+```
+
+<Callout type="note" title="Expanded objects">
+  The example shows `learningOutcomes` and `locations` as full objects.
+  Without expansion, only `learningOutcomeIds` is returned.
+  The `expand` parameter of `GET /programmes/{programmeId}` doesn't list `learningOutcomes` or `locations` yet; see the open points below.
+</Callout>
+
+```json
+{
+  "programmeId": "6f1c2a3b-4d5e-4f60-8a71-92b3c4d5e6f7",
+  "primaryCode": {
+    "codeType": "programme_code",
+    "code": "34567"
+  },
+  "programmeType": "programme",
+  "name": [
+    {
+      "language": "nl-NL",
+      "value": "Bachelor HBO-ICT"
+    },
+    {
+      "language": "en-GB",
+      "value": "Bachelor of ICT"
+    }
+  ],
+  "abbreviation": "HBO-ICT",
+  "description": [
+    {
+      "language": "nl-NL",
+      "value": "Vierjarige hbo-bacheloropleiding waarin studenten leren software en ICT-oplossingen te ontwerpen, bouwen en beheren."
+    },
+    {
+      "language": "en-GB",
+      "value": "Four-year professional bachelor's programme in which students learn to design, build and manage software and ICT solutions."
+    }
+  ],
+  "teachingLanguages": [
+    "nld"
+  ],
+  "studyLoad": [
+    {
+      "studyLoadUnit": "ects",
+      "value": 240
+    }
+  ],
+  "qualificationAwarded": "bachelor",
+  "qualificationDesignations": [
+    "of Science"
+  ],
+  "modeOfStudy": "full_time",
+  "duration": "P4Y",
+  "firstStartDateTime": "2015-09-01T00:00:00+02:00",
+  "levelOfQualification": "eqf_6",
+  "fieldsOfStudy": "0613",
+  "admissionRequirements": [
+    {
+      "language": "nl-NL",
+      "value": "Een havo-, vwo- of mbo-4-diploma. Voor havo en vwo gelden geen aanvullende profieleisen."
+    },
+    {
+      "language": "en-GB",
+      "value": "A Dutch havo, vwo or mbo level 4 diploma, or an equivalent international diploma."
+    }
+  ],
+  "qualificationRequirements": [
+    {
+      "language": "nl-NL",
+      "value": "Het diploma wordt uitgereikt na het behalen van 240 EC, inclusief propedeuse, stage en afstudeeropdracht."
+    },
+    {
+      "language": "en-GB",
+      "value": "The diploma is awarded after obtaining 240 ECTS, including the first-year programme, an internship and a graduation project."
+    }
+  ],
+  "learningOutcomeIds": [
+    "0a7d9c1e-1111-4a2b-9c3d-4e5f6a7b8c01",
+    "0a7d9c1e-2222-4a2b-9c3d-4e5f6a7b8c02"
+  ],
+  "learningOutcomes": [
+    {
+      "learningOutcomeId": "0a7d9c1e-1111-4a2b-9c3d-4e5f6a7b8c01",
+      "primaryCode": {
+        "codeType": "identifier",
+        "code": "LR-ANALYSEREN"
+      },
+      "name": [
+        {
+          "language": "nl-NL",
+          "value": "Analyseren"
+        },
+        {
+          "language": "en-GB",
+          "value": "Analysing"
+        }
+      ],
+      "description": [
+        {
+          "language": "en-GB",
+          "value": "The graduate analyses the context and requirements of an ICT problem and translates them into a problem definition."
+        }
+      ],
+      "childIds": [
+        "0a7d9c1e-2222-4a2b-9c3d-4e5f6a7b8c02"
+      ],
+      "complexityLevel": "bloom_4",
+      "fieldsOfStudy": "0613"
+    },
+    {
+      "learningOutcomeId": "0a7d9c1e-2222-4a2b-9c3d-4e5f6a7b8c02",
+      "primaryCode": {
+        "codeType": "identifier",
+        "code": "LR-ANALYSEREN-1"
+      },
+      "name": [
+        {
+          "language": "nl-NL",
+          "value": "Requirements opstellen"
+        },
+        {
+          "language": "en-GB",
+          "value": "Drawing up requirements"
+        }
+      ],
+      "parentIds": [
+        "0a7d9c1e-1111-4a2b-9c3d-4e5f6a7b8c01"
+      ],
+      "complexityLevel": "bloom_3"
+    }
+  ],
+  "assessment": [
+    {
+      "language": "en-GB",
+      "value": "Assessment through projects, portfolios, written exams and a graduation assignment with a final presentation."
+    }
+  ],
+  "resources": [
+    "Laptop meeting the programme's minimum specifications",
+    "Course literature per unit, listed in the study guide"
+  ],
+  "link": "https://www.hogeschool-voorbeeld.nl/opleidingen/hbo-ict",
+  "otherCodes": [
+    {
+      "codeType": "identifier",
+      "code": "HBO-ICT-VT"
+    }
+  ],
+  "coordinatorIds": [
+    "5b6c7d8e-3333-4f00-a1b2-c3d4e5f60708"
+  ],
+  "organisationId": "1c2d3e4f-4444-4a5b-8c6d-7e8f90a1b2c3",
+  "locations": [
+    {
+      "locationType": "branch_location",
+      "primaryCode": {
+        "codeType": "identifier",
+        "code": "VEST-UTR"
+      },
+      "name": [
+        {
+          "language": "nl-NL",
+          "value": "Vestiging Utrecht"
+        }
+      ],
+      "address": {
+        "addressType": "visit",
+        "street": "Voorbeeldlaan",
+        "streetNumber": "12",
+        "postCode": "3584 AB",
+        "city": "Utrecht",
+        "countryCode": {
+          "iso3166-1-alpha2": "NL"
+        }
+      },
+      "locationPurpose": [
+        "education"
+      ],
+      "validFrom": "2015-09-01T00:00:00+02:00"
+    }
+  ],
+  "validFrom": "2015-09-01T00:00:00+02:00",
+  "validTo": null,
+  "consumer": {
+    "consumerKey": "consumer-aii",
+    "type": "programme",
+    "educationOffererCode": "123A456",
+    "educationLocationCode": "123X456",
+    "studyChoiceCheck": "study_choice_check_mandatory",
+    "studyChoiceRemarks": [
+      {
+        "language": "nl-NL",
+        "value": "Aanmelders na 1 mei hebben recht op een studiekeuzecheck, maar niet op een gegarandeerde plaats."
+      },
+      {
+        "language": "en-GB",
+        "value": "Applicants after 1 May are entitled to a study choice check, but are not guaranteed a place."
+      }
+    ],
+    "admissionRequirementRules": [
+      {
+        "type": "first_year_enrolment_allowed",
+        "ruleValue": "yes",
+        "validFrom": "2026-10-01T00:00:00+02:00",
+        "validTo": "2027-09-01T00:00:00+02:00"
+      },
+      {
+        "type": "higher_year_enrolment_allowed",
+        "ruleValue": "yes",
+        "validFrom": "2026-10-01T00:00:00+02:00",
+        "validTo": "2027-09-01T00:00:00+02:00"
+      },
+      {
+        "type": "student_allowed",
+        "ruleValue": "yes"
+      },
+      {
+        "type": "external_candidate_allowed",
+        "ruleValue": "no"
+      },
+      {
+        "type": "mode_of_study_change_allowed",
+        "ruleValue": "yes"
+      },
+      {
+        "type": "teachingLanguageChangeAllowed",
+        "ruleValue": "no"
+      },
+      {
+        "type": "additional_requirements",
+        "description": [
+          {
+            "language": "nl-NL",
+            "value": "Voor het profiel Embedded Systems is wiskunde B vereist."
+          },
+          {
+            "language": "en-GB",
+            "value": "Mathematics B is required for the Embedded Systems profile."
+          }
+        ],
+        "ruleValue": "wiskunde B",
+        "validFrom": "2026-10-01T00:00:00+02:00",
+        "validTo": "2027-09-01T00:00:00+02:00"
+      }
+    ],
+    "entryPhase": {
+      "phases": [
+        {
+          "type": "enrolment",
+          "allowed": [
+            "propaedeutic_phase"
+          ]
+        },
+        {
+          "type": "re_enrolment",
+          "allowed": [
+            "propaedeutic_phase",
+            "post_propaedeutic_phase"
+          ]
+        }
+      ],
+      "reEnrolmentAllowed": true,
+      "enrolmentEndDateTime": "2027-08-31T23:59:59+02:00"
+    }
+  }
+}
+```
+
+### Where the fields come from
+
+| Source field (Opleiding) | In the example |
+|---|---|
+| OpleidingID | `programmeId` |
+| Onderwijscode | `primaryCode` with `codeType: programme_code` |
+| InstellingsID | `organisationId`. Expanded, the organisation carries the institution code as `primaryCode` with `codeType: institution_code`. |
+| Naam opleiding, Internationale naam | `name`, one entry per language |
+| Opleidingsniveau | `levelOfQualification` (EQF: Ad = `eqf_5`, bachelor = `eqf_6`, master = `eqf_7`, doctorate = `eqf_8`) |
+| Opleidingsvorm | `modeOfStudy` |
+| Voertaal | `teachingLanguages` (ISO 639-2: `nld`, `eng`) |
+| Datum ingang, Datum beëindiging | `validFrom`, `validTo` |
+| KwalificatieEis | `qualificationRequirements` |
+| LeerResultaten | `learningOutcomes`, with a parent and a child outcome |
+| Beoordeling, Resources, Opleiding URL | `assessment`, `resources`, `link` |
+| VestigingID | `locations` with `locationType: branch_location` |
+| Aanvullende identificatie code | `otherCodes` |
+| Eerstejaars-/hogerejaarsinstroom toegestaan, Student/extraneus toegestaan, Wijziging opleidingsvorm/voertaal toegestaan, Aanvullende eisen, Datum ingang/beëindiging eisen | `consumer.admissionRequirementRules`, one rule per item |
+| Studiekeuzecheck verplicht, Studiekeuzecheck na 1 mei | `consumer.studyChoiceCheck` and `consumer.studyChoiceRemarks` |
+| Instroom fase, Instroom herinschrijving fase, Herinschrijving toegestaan | `consumer.entryPhase` |
+
+## Joint degree
+
+For a joint degree, the programme carries the same fields, plus these consumer fields:
+
+```json
+{
+  "consumer": {
+    "consumerKey": "consumer-aii",
+    "…": "(all fields from the example above)",
+    "jointDegreeType": "joint_degree",
+    "jointPartnerCodes": [
+      "987A654"
+    ],
+    "foreignPartners": [
+      "Example University, Belgium"
+    ],
+    "jointDegreeURL": "https://www.hogeschool-voorbeeld.nl/opleidingen/hbo-ict/joint-degree"
+  }
+}
+```
+
+## Not in these examples
+
+- **Moving to the programme offering:** enrolment dates for first-year and continuing students, the (re-)enrolment date, *AangebodenOpleidingsCohort* and *Opleidingscohort*. These belong to a specific start moment, so they will be part of a programme offering example.
+- **Left out on purpose:** `instructors`, and *Balie* (service desk).
+- **Aanvullende identificatie naam:** not mapped yet.
+
+## Open points
+
+- **`state`** (opengesteld/verborgen) is in the source data, but OEAPI v6 has no `state` on programmes. Decide whether it needs a consumer field.
+- **`programmeType`** is required in OEAPI v6, but not in the source data. The example uses `programme`.
+- **`expand`** on `GET /programmes/{programmeId}` allows `parent`, `children`, `coordinators`, `instructors` and `organisation`, but not `learningOutcomes` or `locations`.
+- **Entry phase values** (`propaedeutic_phase`, `post_propaedeutic_phase`) are placeholders until the list of phases is agreed.

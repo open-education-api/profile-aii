@@ -1,0 +1,62 @@
+type: object
+description: |
+  instroomfase
+  The phases in which a student can enter this programme, for enrolment and for re-enrolment,
+  whether re-enrolment is allowed, and the last date for (re-)enrolment.
+properties:
+  phases:
+    type:
+      - array
+      - 'null'
+    description: |
+      instroomfase
+      The allowed entry phases, per type of enrolment.
+      Combines `instroom fase` (type `enrolment`) and `instroom herinschrijving fase` (type `re_enrolment`).
+    minItems: 1
+    items:
+      type: object
+      required:
+        - type
+        - allowed
+      properties:
+        type:
+          type: string
+          description: |
+            The type of enrolment this entry phase applies to.
+            - enrolment: inschrijving
+            - re_enrolment: herinschrijving
+          x-oeapi-extensible-enum:
+            - enrolment
+            - re_enrolment
+        allowed:
+          type: array
+          description: |
+            toegestaan
+            The entry phases that are allowed for this type of enrolment.
+          minItems: 1
+          items:
+            type: string
+  reEnrolmentAllowed:
+    type: boolean
+    description: |
+      herinschrijvingToegestaan
+      Indicates whether students may re-enrol in this programme.
+  enrolmentEndDateTime:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: |
+      einddatum (her)inschrijving
+      The last moment a student can enrol or re-enrol (inclusive).
+example:
+  phases:
+    - type: enrolment
+      allowed:
+        - propaedeutic_phase
+    - type: re_enrolment
+      allowed:
+        - propaedeutic_phase
+        - post_propaedeutic_phase
+  reEnrolmentAllowed: true
+  enrolmentEndDateTime: "2026-08-31T23:59:59+02:00"
