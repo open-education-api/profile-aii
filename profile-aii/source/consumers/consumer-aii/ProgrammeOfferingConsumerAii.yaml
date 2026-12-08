@@ -1,0 +1,86 @@
+type: object
+required:
+  - consumerKey
+description: AII add-on attributes to a programme offering
+properties:
+  consumerKey:
+    type: string
+    description: The key of the AII consumer.
+    const: consumer-aii
+    example: consumer-aii
+  nonRegularEnrolment:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      inschrijvingNietRegulier
+      Indicates whether enrolment for this offering follows a non-regular procedure.
+    example: false
+  entryDateCode:
+    type:
+      - string
+      - 'null'
+    description: |
+      instroomdatumCode
+      Code of the entry date (start moment) of this offering, as used by the institution.
+    example: "2027-09"
+  paymentPeriodStartDateTime:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: |
+      betalingsdatumIngang
+      The first moment payment for this offering is possible (inclusive).
+      MUST be used in combination with `paymentPeriodEndDateTime`.
+    example: "2027-05-01T00:00:00+02:00"
+  paymentPeriodEndDateTime:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: |
+      betalingsdatumBeeindiging
+      The moment after which payment for this offering is no longer possible (exclusive).
+    example: "2027-09-01T00:00:00+02:00"
+  maxEnrolmentAttempts:
+    type:
+      - integer
+      - 'null'
+    minimum: 1
+    description: |
+      maximaalAantalPogingen
+      For programmes with a numerus fixus: the maximum number of times a student may take part in the selection.
+    example: 3
+  translingual:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      taaloverstijgend
+      For programmes with a numerus fixus: indicates whether the capacity is shared across the language variants of the programme.
+    example: false
+  fixusNotification:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      fixusNotificatie
+      Indicates whether a notification is sent for the numerus fixus of this offering.
+    example: true
+  positionNotification:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      rangnummerNotificatie
+      Indicates whether a notification is sent with the ranking number of the applicant.
+    example: true
+  validationNotification:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      controleNotificatie
+      Indicates whether a notification is sent for the validation (check) of the application.
+    example: false

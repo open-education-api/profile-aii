@@ -78,18 +78,17 @@ Overlays contain only the differences from the OEAPI. A file in `profile-aii/sou
 - parameters are matched on `name` and `in`; add `_delete: true` to remove one;
 - a file that doesn't exist in the OEAPI is added as a new file.
 
-Example, `profile-aii/source/schemas/Course.yaml`:
+Example (an illustration), an overlay for `profile-aii/source/schemas/ProgrammeProperties.yaml`:
 
 ```yaml
-type: object
-required:
-  - courseId
-  - name
 properties:
-  validFrom: null       # remove
-  aiiLevel:             # add
-    type: string
-    description: Level of the course in the AII context.
+  abbreviation: null    # remove
+  locations:            # add
+    type:
+      - array
+      - 'null'
+    items:
+      $ref: './Location.yaml'
 ```
 
 AII-specific attributes go in the consumer: `profile-aii/source/consumers/consumer-aii/`.
@@ -97,7 +96,7 @@ AII-specific attributes go in the consumer: `profile-aii/source/consumers/consum
 ### File names
 
 - **Overlays** in `source/schemas/` and `source/paths/` keep the exact name of the OEAPI file they change. The merger matches on path, so `source/schemas/Programme.yaml` changes the OEAPI's `schemas/Programme.yaml`.
-- **New files** (files that don't exist in the OEAPI, such as consumer schemas) need a name that is unique across the whole specification, not just within their folder. Use the pattern `<Object>ConsumerAii.yaml`, for example `ProgrammeConsumerAii.yaml` and `CourseConsumerAii.yaml`.
+- **New files** (files that don't exist in the OEAPI, such as consumer schemas) need a name that is unique across the whole specification, not just within their folder. Use the pattern `<Object>ConsumerAii.yaml`, for example `ProgrammeConsumerAii.yaml` and `PersonConsumerAii.yaml`.
 
 Why: when the specification is bundled into one file, every schema ends up in one flat list (`components/schemas`), named after its file name. The folder is ignored. A second `Programme.yaml` in `consumers/consumer-aii/` would be renamed to `Programme-2`, which is the name the API Reference would then show. We considered keeping `Programme.yaml` and fixing the name with a `title` plus an extra rename step in the build, but chose unique file names: one name everywhere, and no extra tooling.
 

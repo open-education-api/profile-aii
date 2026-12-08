@@ -1,0 +1,58 @@
+type: object
+description: |
+  fixusStudent
+  The numerus fixus (selection) data of an enrolment. Only used when the programme offering has a numerus fixus.
+  Notifications about the selection are set on the programme offering.
+properties:
+  rankingNumber:
+    type:
+      - integer
+      - 'null'
+    minimum: 1
+    description: |
+      rangnummerPlaats
+      The ranking number of the person in the selection.
+    example: 87
+  placeAvailable:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      plaatsBeschikbaar
+      Indicates whether a place is available for the person, based on the ranking number.
+    example: true
+  placeAccepted:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      plaatsGeaccepteerd
+      Indicates whether the person has accepted the offered place.
+    example: true
+  placeAcceptedDateTime:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: |
+      datumTijdPlaatsGeaccepteerd
+      The moment the person accepted the offered place.
+    example: "2027-04-20T10:05:00+02:00"
+  rankingAttempt:
+    type:
+      - integer
+      - 'null'
+    minimum: 1
+    description: |
+      rangnummerPoging
+      The attempt number of the person in the selection. Limited by `maxEnrolmentAttempts` of the programme offering.
+    example: 1
+  rankingAttemptDateTime:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: |
+      rangnummerPogingDatumTijd
+      The moment of this selection attempt.
+    example: "2027-04-15T09:00:00+02:00"

@@ -1,0 +1,184 @@
+type: object
+required:
+  - consumerKey
+description: AII add-on attributes to a person
+properties:
+  consumerKey:
+    type: string
+    description: The key of the AII consumer.
+    const: consumer-aii
+    example: consumer-aii
+  confidentialityIndicator:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      indicatieGeheim
+      Indicates whether the personal data of this person must be kept confidential.
+    example: false
+  preferredSurname:
+    type:
+      - string
+      - 'null'
+    description: |
+      voorkeursachternaam
+      The surname this person prefers to use, for example the surname of a partner.
+    maxLength: 256
+    example: Jansen
+  preferredSurnamePrefix:
+    type:
+      - string
+      - 'null'
+    description: |
+      voorkeursvoorvoegsels
+      The prefix of the surname this person prefers to use.
+    example: de
+  nationalities:
+    type:
+      - array
+      - 'null'
+    description: |
+      nationaliteiten
+      All nationalities of this person, each with its period of validity and the document that proves it.
+      A person can have more than one nationality at the same time.
+      The core field `nationality` holds only one; when used, it should be one of these.
+    items:
+      $ref: './NationalityConsumerAii.yaml'
+  foreignNationalNumber:
+    type:
+      - string
+      - 'null'
+    description: |
+      vreemdelingennummer
+      The foreign national number (V-number) assigned by the Dutch Immigration and Naturalisation Service (IND).
+    example: "1234567890"
+  residencePermits:
+    type:
+      - array
+      - 'null'
+    description: |
+      verblijfsvergunningen
+      The residence permits of this person. A person can have more than one over time.
+    items:
+      type: object
+      required:
+        - residencePermitId
+      properties:
+        residencePermitId:
+          type: string
+          description: |
+            verblijfsvergunningID
+            The identifier of the residence permit.
+          example: "NL1234567"
+        validFrom:
+          type:
+            - string
+            - 'null'
+          format: date
+          description: The first day this residence permit is valid (inclusive), using the `full-date` format as defined in RFC 3339 (section 5.6).
+          example: "2025-08-15"
+        validTo:
+          type:
+            - string
+            - 'null'
+          format: date
+          description: The day this residence permit ceases to be valid (exclusive), using the `full-date` format as defined in RFC 3339 (section 5.6).
+          example: "2030-08-15"
+  maritalStatus:
+    type:
+      - string
+      - 'null'
+    description: |
+      burgerlijkeStaat
+      The marital status of this person:
+
+      - unmarried: Not married and not in a registered partnership
+      - married: Married
+      - registered_partnership: In a registered partnership (geregistreerd partnerschap)
+      - divorced: Divorced, or registered partnership ended
+      - widowed: Widowed
+
+      This is an extensible enumeration. Use the prefix `x-` for custom values.
+    x-oeapi-extensible-enum:
+      - unmarried
+      - married
+      - registered_partnership
+      - divorced
+      - widowed
+    example: unmarried
+  postCodeCheckPerformed:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      postcodeCheckUitgevoerd
+      Indicates whether the address of this person has been checked against the postcode register.
+    example: true
+  dateOfDeath:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: |
+      datumOverlijden
+      The date of death of this person, using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: null
+  legalRepresentatives:
+    type:
+      - array
+      - 'null'
+    description: |
+      wettelijkeVertegenwoordigers
+      The legal representatives of this person, for example the parents of a minor.
+    items:
+      type: object
+      anyOf:
+        - required:
+            - personId
+        - title: "With expanded person"
+          required:
+            - person
+      properties:
+        relationType:
+          type:
+            - string
+            - 'null'
+          description: |
+            typeWettelijkeVertegenwoordiger
+            How the legal representative is related to this person:
+
+            - mother: Mother
+            - father: Father
+            - guardian: Guardian (voogd)
+            - other: Another legal representative
+
+            This is an extensible enumeration. Use the prefix `x-` for custom values.
+          x-oeapi-extensible-enum:
+            - mother
+            - father
+            - guardian
+            - other
+          example: mother
+        personId:
+          description: |
+            The identifier of the person who is a legal representative.
+            When the client does not request expansion of `person`, only this identifier is returned.
+          oneOf:
+            - $ref: '../../schemas/Identifier.yaml'
+            - type: 'null'
+        person:
+          description: |
+            The expanded person object of the legal representative, with the name and contact details.
+            When the client requests expansion of `person`, the full person object is returned here instead of only the identifier.
+          oneOf:
+            - $ref: '../../schemas/Person.yaml'
+            - type: 'null'
+  priorEducation:
+    type:
+      - array
+      - 'null'
+    description: |
+      vooropleidingen
+      The education this person followed before, for example the secondary school diploma used for admission.
+    items:
+      $ref: './PriorEducationConsumerAii.yaml'

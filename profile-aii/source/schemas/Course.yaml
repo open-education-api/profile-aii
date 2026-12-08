@@ -1,6 +1,0 @@
-type: object          # include this – see snag 1 below
-required:             # replaces the whole base list
-  - courseId
-  - name
-  - primaryCode
-  - duration
