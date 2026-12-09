@@ -19,7 +19,7 @@ const config: ZudokuConfig = {
   },
 
   // Locally the site runs at /profile-aii. The GitHub Action sets the published path,
-  // for example /profiles/aii/unreleased (see .github/workflows/docs.yml).
+  // for example /profiles/aii/oeapi-v6.0/unreleased (see .github/workflows/docs.yml).
   basePath: process.env.ZUDOKU_PUBLIC_BASEPATH ?? "/profile-aii",
   prerender: false,
 

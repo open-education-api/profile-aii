@@ -2,7 +2,7 @@
 
 OEAPI profile for AII: the overlays on the Open Education API (OEAPI), the generated profile specification, and the documentation site.
 
-The site is published on oeapi.eu: the latest version from `main` at <https://oeapi.eu/profiles/aii/unreleased/>, and each release at `https://oeapi.eu/profiles/aii/v<version>/`.
+The site is published on oeapi.eu: the latest version from `main` at <https://oeapi.eu/profiles/aii/oeapi-v6.0/unreleased/>, and each release at `https://oeapi.eu/profiles/aii/oeapi-v6.0/v<version>/`.
 
 ## Repository layout
 
@@ -162,10 +162,15 @@ git commit -m "Move to OEAPI v6.1"
 | Event | Result |
 |---|---|
 | Pull request | Build only, as a check (including the examples). Nothing is published. |
-| Push to `main` | Published at `https://oeapi.eu/profiles/aii/unreleased/` |
-| Push to `release/1.0` | Published at `https://oeapi.eu/profiles/aii/v1.0/` |
+| Push to `main` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/unreleased/` |
+| Push to `release/1.0` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/v1.0/` |
 
-The workflow only replaces this profile's own version folder (`profiles/aii/<version>/`); the rest of oeapi.eu is left alone. Other profiles use their own folder, for example `profiles/rio/`.
+The URL has the form `profiles/<profile>/oeapi-v<OEAPI version>/<profile version>/`:
+
+- **OEAPI version:** a profile is built on one OEAPI version, so profiles for different OEAPI versions can exist side by side. The workflow reads it from the OEAPI submodule (`info.version` in `base/oeapi/source/spec.yaml`, for example `6.0-rc.3` becomes `oeapi-v6.0`). Moving the submodule to a new OEAPI version therefore publishes to a new folder.
+- **Profile version:** `unreleased` for `main`, and `v<version>` for a `release/<version>` branch.
+
+The workflow only replaces this profile's own folder; the rest of oeapi.eu is left alone. Other profiles use their own folder, for example `profiles/rio/`. Profiles are deliberately not placed inside the OEAPI version folders (such as `v6.0/`), because the documentation repository replaces those folders completely on every release.
 
 To release a version, create a branch `release/<version>` (for example `release/1.0`) and push it.
 
