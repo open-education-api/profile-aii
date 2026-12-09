@@ -9,3 +9,20 @@ oeapi:
 consumers:
   - consumerName: consumer-aii
     path: source/consumers/consumer-aii
+
+# Which parts of the OEAPI this profile uses. The build keeps only the endpoints with these tags,
+# the schemas they use, and the model pages of those schemas. Leave out `include` to keep everything.
+include:
+  tags:
+    # Documentation pages
+    - security
+    - data_model
+    # Endpoints
+    - service metadata
+    - academic sessions
+    - learning outcomes
+    - organisations
+    - persons
+    - programmes
+    - programme offerings
+    - programme offering associations

@@ -2,7 +2,7 @@
 
 OEAPI profile for AII: the overlays on the Open Education API (OEAPI), the generated profile specification, and the documentation site.
 
-The site is published at <https://open-education-api.github.io/profile-aii/> on every push to `main`.
+The site is published on oeapi.eu: the latest version from `main` at <https://oeapi.eu/profiles/aii/unreleased/>, and each release at `https://oeapi.eu/profiles/aii/v<version>/`.
 
 ## Repository layout
 
@@ -61,8 +61,9 @@ You get the guide pages (from `docs/`) and the API Reference (the generated prof
 |---|---|
 | `npm run build:spec` | Merges the overlays and writes the profile specification to `build/profile-aii.yaml` and `.json` |
 | `npm run watch:spec` | Same, and rebuilds whenever an overlay or `profile.yaml` changes |
+| `npm run validate:examples` | Checks the JSON examples on the examples page against the profile specification |
 | `npm run lint` | Checks the profile specification against the OEAPI lint rules |
-| `npm run build` | Builds the complete static site in `dist/`, the same way the GitHub Action does |
+| `npm run build` | Checks the examples, then builds the complete static site in `dist/`, the same way the GitHub Action does |
 | `npm run preview` | Serves the result of `npm run build` locally |
 
 ## Changing the profile
@@ -102,6 +103,16 @@ Why: when the specification is bundled into one file, every schema ends up in on
 
 Record every difference from the OEAPI in `docs/changelog.mdx`.
 
+### Choose which parts of the OEAPI the profile shows
+
+`include.tags` in `profile-aii/profile.yaml` lists the parts of the OEAPI this profile uses, by their OEAPI tag (for example `programmes` or `persons`). The build then keeps:
+
+- only the endpoints with those tags;
+- only the schemas those endpoints still use;
+- the model page of each remaining schema, and the documentation pages listed (such as `security`).
+
+To add a part, add its tag to the list. The tags are listed under `tags:` in `base/oeapi/source/spec.yaml`. The build warns when a tag in the list doesn't exist. Leave out `include` to keep the whole OEAPI.
+
 ### Add a guide page
 
 1. Create an `.mdx` file in `docs/`, starting with a title:
@@ -115,6 +126,22 @@ Record every difference from the OEAPI in `docs/changelog.mdx`.
    ```
 
 2. Add it to `navigation` in `zudoku.config.ts`.
+
+### Examples on the examples page
+
+`npm run validate:examples` checks each example in `docs/examples.mdx` against the profile specification. An example is the first ` ```json ` block after a ` ```http ` block with a request line, in the same section:
+
+````mdx
+```http
+GET /persons/4f5a6b7c-9999-4e0f-8a1b-c2d3e4f5a6b7?consumer=consumer-aii
+```
+
+```json
+{ "personId": "4f5a6b7c-9999-4e0f-8a1b-c2d3e4f5a6b7", … }
+```
+````
+
+The request path is matched to an endpoint in the profile, and the example is checked against that endpoint's response schema. JSON blocks without a request line, such as partial snippets, are not checked. `npm run build`, and so the GitHub Action, stops when an example doesn't match.
 
 ### Move to a newer OEAPI version
 
@@ -130,6 +157,16 @@ git commit -m "Move to OEAPI v6.1"
 
 ## Publishing
 
-`.github/workflows/docs.yml` builds the profile and the site on every pull request (as a check) and publishes it to GitHub Pages on every push to `main`.
+`.github/workflows/docs.yml` builds the profile and the site, and publishes it to the `open-education-api.github.io` repository, which is served at oeapi.eu. This works the same way as for the specification and documentation repositories.
 
-One-time setup: in the repository on GitHub, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+| Event | Result |
+|---|---|
+| Pull request | Build only, as a check (including the examples). Nothing is published. |
+| Push to `main` | Published at `https://oeapi.eu/profiles/aii/unreleased/` |
+| Push to `release/1.0` | Published at `https://oeapi.eu/profiles/aii/v1.0/` |
+
+The workflow only replaces this profile's own version folder (`profiles/aii/<version>/`); the rest of oeapi.eu is left alone. Other profiles use their own folder, for example `profiles/rio/`.
+
+To release a version, create a branch `release/<version>` (for example `release/1.0`) and push it.
+
+One-time setup: the organisation variable `OEAPI_APP_PUBLISH_CLIENT_ID` and secret `OEAPI_APP_PUBLISH_SECRET`, which the specification and documentation repositories use, must also be available to this repository.

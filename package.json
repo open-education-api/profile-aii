@@ -6,7 +6,8 @@
     "build:spec": "node scripts/build-profile.mjs profile-aii",
     "watch:spec": "node --watch-path=profile-aii/source --watch-path=profile-aii/profile.yaml scripts/build-profile.mjs profile-aii",
     "dev": "npm run build:spec && zudoku dev",
-    "build": "npm run build:spec && zudoku build",
+    "validate:examples": "npm run build:spec && node scripts/validate-examples.mjs",
+    "build": "npm run build:spec && node scripts/validate-examples.mjs && zudoku build",
     "preview": "zudoku preview",
     "lint": "npm run build:spec && redocly lint profile-aii/generated/spec.yaml --config base/oeapi/redocly.yaml"
   },
@@ -15,6 +16,8 @@
   },
   "devDependencies": {
     "@redocly/cli": "^2.0.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "rehype-raw": "^7.0.0",

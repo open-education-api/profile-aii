@@ -18,7 +18,8 @@ const config: ZudokuConfig = {
     rehypePlugins: [rehypeRaw],
   },
 
-  // GitHub Pages serves the site at /<repository>/. Override locally if needed.
+  // Locally the site runs at /profile-aii. The GitHub Action sets the published path,
+  // for example /profiles/aii/unreleased (see .github/workflows/docs.yml).
   basePath: process.env.ZUDOKU_PUBLIC_BASEPATH ?? "/profile-aii",
   prerender: false,
 

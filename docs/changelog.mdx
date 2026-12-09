@@ -10,6 +10,10 @@ Keep this list in step with the overlays in `profile-aii/source/`.
 
 - Built on OEAPI `release/6.0` (commit `b352fe0`, 3 December 2026), which uses `x-oeapi-extensible-enum`.
 
+### Consumer
+
+- The generic consumer (`schemas/Consumer.yaml`) uses `consumer-aii` as its example key, and `exampleProperty` is removed. Examples in the API Reference now show the AII consumer instead of `test-consumer`.
+
 ### Location
 
 - Added a `Location` schema (`schemas/Location.yaml`), ahead of OEAPI v6.1. It can describe a campus, branch, building, room or desk, using `locationType`.
@@ -52,4 +56,4 @@ Keep this list in step with the overlays in `profile-aii/source/`.
 ### v1.0 (draft)
 
 - First version of the profile.
-- Courses are not part of this version: they follow the base OEAPI.
+- Scope: only the endpoints for academic sessions, learning outcomes, organisations, persons, programmes, programme offerings and programme offering associations (set in `include.tags` in `profile.yaml`). Courses, components, groups, buildings and rooms are not part of this version.
