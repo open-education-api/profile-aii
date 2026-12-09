@@ -23,7 +23,7 @@ properties:
       - `virtual`            - An online meeting location (e.g. Microsoft Teams, Zoom); use the `url` field
       
       This is an *extensible enumeration*. Use the prefix `x-` for custom values.
-    x-ooapi-extensible-enum:
+    x-oeapi-extensible-enum:
       - campus
       - branch_location
       - building
@@ -79,7 +79,7 @@ properties:
     description: >
       Additional information about this location, such as directions, access
       instructions, or context that the name alone does not convey.
-      [The limited implementation of Git Hub Markdown syntax](https://openonderwijsapi.nl/v6.0/#/technical/formatting-text)
+      [The limited implementation of Git Hub Markdown syntax](https://oeapi.eu/v6.0/#/technical/formatting-text)
       MAY be used for rich text representation.
     minItems: 1
     items:
@@ -204,7 +204,7 @@ properties:
       This is an *extensible enumeration*. Use the prefix `x-` for custom values.
     items:
       type: string
-      x-ooapi-extensible-enum:
+      x-oeapi-extensible-enum:
         - education
         - examination
         - administration
