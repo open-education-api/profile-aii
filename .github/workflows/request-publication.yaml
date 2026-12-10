@@ -21,8 +21,8 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.PROFILE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PROFILE_APP_SECRET }}
+          client-id: ${{ vars.OEAPI_APP_PUBLISH_PROFILE_CLIENT_ID }}
+          private-key: ${{ secrets.OEAPI_APP_PUBLISH_PROFILE_SECRET }}
           owner: open-education-api
           repositories: open-education-api.github.io
           permission-actions: write
