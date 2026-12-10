@@ -111,6 +111,10 @@ Record every difference from the OEAPI in `docs/changelog.mdx`.
 - only the schemas those endpoints still use;
 - the model page of each remaining schema, and the documentation pages listed (such as `security`).
 
+A schema that is still referenced keeps its model page, even if its endpoints are left out. For example, `Document` stays because the result of a programme offering association can contain documents.
+
+Schemas that the profile adds itself, such as `Location`, have no model page in the OEAPI. List them under `include.models` in `profile.yaml` to give them one.
+
 To add a part, add its tag to the list. The tags are listed under `tags:` in `base/oeapi/source/spec.yaml`. The build warns when a tag in the list doesn't exist. Leave out `include` to keep the whole OEAPI.
 
 ### Add a guide page
@@ -163,7 +167,7 @@ git commit -m "Move to OEAPI v6.1"
 |---|---|
 | Pull request | Build only, as a check (including the examples). Nothing is published. |
 | Push to `main` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/unreleased/` |
-| Push to `release/1.0` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/v1.0/` |
+| Push to `release/0.1` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/v0.1/` |
 
 The URL has the form `profiles/<profile>/oeapi-v<OEAPI version>/<profile version>/`:
 
@@ -172,6 +176,6 @@ The URL has the form `profiles/<profile>/oeapi-v<OEAPI version>/<profile version
 
 The workflow only replaces this profile's own folder; the rest of oeapi.eu is left alone. Other profiles use their own folder, for example `profiles/rio/`. Profiles are deliberately not placed inside the OEAPI version folders (such as `v6.0/`), because the documentation repository replaces those folders completely on every release.
 
-To release a version, create a branch `release/<version>` (for example `release/1.0`) and push it.
+To release a version, create a branch `release/<version>` (for example `release/0.1`) and push it.
 
 One-time setup: the organisation variable `OEAPI_APP_PUBLISH_CLIENT_ID` and secret `OEAPI_APP_PUBLISH_SECRET`, which the specification and documentation repositories use, must also be available to this repository.
