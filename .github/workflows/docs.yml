@@ -82,7 +82,6 @@ jobs:
         run: npm run build
         env:
           ZUDOKU_PUBLIC_BASEPATH: /${{ env.SITE_PATH }}
-          NODE_OPTIONS: --no-webstorage
 
       # ---- Publish (not for pull requests) ----
 
