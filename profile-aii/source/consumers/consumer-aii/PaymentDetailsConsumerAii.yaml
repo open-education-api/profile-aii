@@ -1,0 +1,108 @@
+type: object
+description: |
+  betaalgegevens
+  How this person pays the tuition fee, who pays, and the account the fee is collected from.
+properties:
+  paymentMethod:
+    type:
+      - string
+      - 'null'
+    description: |
+      betaalwijze
+      How the tuition fee is paid:
+
+      - digital_mandate: Digital direct debit mandate (digitale machtiging)
+      - digital_payment: Digital payment (digitaal betalen)
+      - via_institution: Payment arranged with the institution (via de instelling)
+      - proof_of_payment: Proof that the tuition fee has been paid elsewhere (bewijs betaald collegegeld)
+
+      This is an extensible enumeration. Use the prefix `x-` for custom values.
+    x-oeapi-extensible-enum:
+      - digital_mandate
+      - digital_payment
+      - via_institution
+      - proof_of_payment
+    example: digital_mandate
+  payer:
+    type:
+      - string
+      - 'null'
+    description: |
+      wieBetaalt
+      Who pays the tuition fee:
+
+      - student: The student themself
+      - other_person: Someone else
+      - other_institution: Paid elsewhere, at another institution
+
+      This is an extensible enumeration. Use the prefix `x-` for custom values.
+    x-oeapi-extensible-enum:
+      - student
+      - other_person
+      - other_institution
+    example: student
+  accountType:
+    type:
+      - string
+      - 'null'
+    description: |
+      typeBetaalgegevens
+      The type of account:
+
+      - sepa: An account within the SEPA area, identified by an IBAN
+      - non_sepa: An account outside the SEPA area
+
+      This is an extensible enumeration. Use the prefix `x-` for custom values.
+    x-oeapi-extensible-enum:
+      - sepa
+      - non_sepa
+    example: sepa
+  accountHolderName:
+    type:
+      - string
+      - 'null'
+    description: |
+      naamRekeninghouder
+      The name of the holder of the account the fee is collected from.
+    example: Y.N. Benali
+  iban:
+    type:
+      - string
+      - 'null'
+    description: |
+      IBAN
+      The IBAN of the account the fee is collected from, without spaces. Only for a SEPA account.
+    pattern: ^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$
+    example: NL91ABNA0417164300
+  mandateStatus:
+    type:
+      - string
+      - 'null'
+    description: |
+      dimStatus
+      The status of the digital direct debit mandate (DIM, through eMandates).
+    example: active
+  paymentInInstalments:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      betalingInTermijnen
+      Indicates whether the person wants to pay in instalments.
+    example: true
+  paymentSequenceNumber:
+    type:
+      - string
+      - 'null'
+    description: |
+      betaalvolgnummer
+      The number Studielink and the student information system use to identify a payment.
+    example: "SL-2027-000987"
+  paymentReference:
+    type:
+      - string
+      - 'null'
+    description: |
+      betaalkenmerk
+      The reference by which the payment or the mandate is recognised.
+    example: HV-2027-0001234

@@ -199,3 +199,12 @@ properties:
     oneOf:
       - $ref: './NumerusFixusConsumerAii.yaml'
       - type: 'null'
+  tuitionFeePayments:
+    type:
+      - array
+      - 'null'
+    description: |
+      collegegeldbetalingen
+      The tuition fee payments of this enrolment, one per academic year.
+    items:
+      $ref: './TuitionFeePaymentConsumerAii.yaml'

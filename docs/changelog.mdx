@@ -44,12 +44,14 @@ Keep this list in step with the overlays in `profile-aii/source/`.
 ### Person
 
 - Added `education_number` (onderwijsnummer) to `codeType` (`enumerations/codeType.yaml`). The BSN uses the existing `national_identity_number`.
-- Added the `consumer-aii` consumer for persons (`consumers/consumer-aii/PersonConsumerAii.yaml`): confidentiality indicator, preferred surname, multiple nationalities with their documents (`NationalityConsumerAii.yaml`), foreign national number, residence permits, marital status, postcode check, date of death, prior education (`PriorEducationConsumerAii.yaml`) and legal representatives. Each legal representative has a `relationType` (`mother`, `father`, `guardian`, `other`) and refers to a `Person`, which can be expanded.
+- Added the `consumer-aii` consumer for persons (`consumers/consumer-aii/PersonConsumerAii.yaml`): confidentiality indicator, preferred surname, multiple nationalities with their documents (`NationalityConsumerAii.yaml`), foreign national number, residence permits, marital status, postcode check, date of death, prior education (`PriorEducationConsumerAii.yaml`), payment details (`PaymentDetailsConsumerAii.yaml`) and legal representatives. Each legal representative has a `relationType` (`mother`, `father`, `guardian`, `other`) and refers to a `Person`, which can be expanded.
 
 ### Enrolment (programme offering association)
 
 - Added the `consumer-aii` consumer for programme offering associations (`consumers/consumer-aii/ProgrammeOfferingAssociationConsumerAii.yaml`): enrolment request and sequence, entry date and phase, study choice check, colloquium doctum, external candidate, learning path, training company, mbo chain identifier, end of enrolment and notifications. Other association types keep the generic OEAPI consumer.
 - Numerus fixus selection data is grouped in `numerusFixus` (`consumers/consumer-aii/NumerusFixusConsumerAii.yaml`).
+- Added `tuitionFeePayments` (`consumers/consumer-aii/TuitionFeePaymentConsumerAii.yaml`): per academic year the institution, whether the fee is paid, the amounts, the number of instalments and the SEPA direct debit details.
+- Added `tuition_fee` and `administration_fee` to `costType` (`enumerations/costType.yaml`).
 
 ## Versions
 

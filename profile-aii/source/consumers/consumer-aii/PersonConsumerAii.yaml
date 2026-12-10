@@ -182,3 +182,7 @@ properties:
       The education this person followed before, for example the secondary school diploma used for admission.
     items:
       $ref: './PriorEducationConsumerAii.yaml'
+  paymentDetails:
+    oneOf:
+      - $ref: './PaymentDetailsConsumerAii.yaml'
+      - type: 'null'

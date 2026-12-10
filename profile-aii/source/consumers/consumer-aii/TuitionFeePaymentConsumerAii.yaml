@@ -1,0 +1,76 @@
+type: object
+description: |
+  collegegeld
+  The tuition fee payment of an enrolment for one academic year.
+properties:
+  organisationId:
+    type:
+      - string
+      - 'null'
+    format: uuid
+    description: |
+      instelling
+      The institution the tuition fee is paid to. Refers to an `Organisation`.
+    example: 1c2d3e4f-4444-4a5b-8c6d-7e8f90a1b2c3
+  academicSessionId:
+    type:
+      - string
+      - 'null'
+    format: uuid
+    description: |
+      collegejaar
+      The academic year this payment applies to. Refers to an `AcademicSession`.
+    example: 2b3c4d5e-6f70-4a81-92b3-c4d5e6f70819
+  feePaid:
+    type:
+      - boolean
+      - 'null'
+    description: |
+      heeftBetaald
+      Indicates whether the tuition fee for this academic year has been paid.
+    example: false
+  fees:
+    type:
+      - array
+      - 'null'
+    description: |
+      teBetalenBedrag, administratiekosten
+      The amounts to be paid: the tuition fee (`costType: tuition_fee`, excluding administration costs)
+      and, if any, the administration costs the institution charges on top (`costType: administration_fee`).
+    items:
+      $ref: '../../schemas/Cost.yaml'
+  numberOfInstalments:
+    type:
+      - integer
+      - 'null'
+    minimum: 1
+    maximum: 99
+    description: |
+      aantalBetaaltermijnen
+      The number of instalments in which the fee is paid.
+    example: 10
+  directDebit:
+    type:
+      - object
+      - 'null'
+    description: |
+      The SEPA direct debit details of the institution. The creditor identifier and the mandate reference always come together.
+    required:
+      - creditorId
+      - mandateReference
+    properties:
+      creditorId:
+        type: string
+        description: |
+          incassantID
+          The SEPA creditor identifier (Creditor ID) of the institution.
+        pattern: ^[A-Z]{2}[0-9]{2}[A-Za-z0-9]{3}[A-Za-z0-9]{1,28}$
+        maxLength: 35
+        example: NL00ZZZ123456780000
+      mandateReference:
+        type: string
+        description: |
+          kenmerk
+          The mandate reference assigned by the institution, belonging to the creditor identifier.
+        maxLength: 35
+        example: HV-2027-0001234

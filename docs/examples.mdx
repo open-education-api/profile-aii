@@ -2,8 +2,43 @@
 title: Examples
 ---
 
-These examples show how an institution publishes its programmes (*opleidingen*) through this profile.
-The examples were validated against the profile specification when they were written.
+These examples show how this profile is used, from publishing a programme to enrolling a student.
+They all follow one user story, so the examples refer to each other: the enrolment links the person to the programme offering, and so on.
+`npm run validate:examples` checks every example on this page against the profile specification.
+
+## User story
+
+All people, organisations and numbers in this story are fictional.
+
+### Who is involved
+
+| Who | Role | Example |
+|---|---|---|
+| Hogeschool Voorbeeld | Institution offering the programme | [Programme](#programme-opleiding), [Programme offering](#programme-offering-openstelling-opleiding) |
+| Yasmine Benali | Prospective student | [Person](#person-persoonsgegevens), [Enrolment](#enrolment-inschrijving) |
+| Fatima and Karim Benali | Yasmine's parents and legal representatives | Inside the [Person](#person-persoonsgegevens) example |
+| Voorbeeld Techniek B.V. | Training company (leerbedrijf) for mbo students | [Training company](#training-company-leerbedrijf), and the mbo variant of the enrolment |
+
+### User stories
+
+- As an **institution**, I want to publish my programmes and their offerings, including admission rules, enrolment periods and costs, so that prospective students can find them and apply.
+- As a **prospective student**, I want to apply for a programme with a numerus fixus, take part in the selection and pay the tuition fee, so that I can start my studies.
+- As an **institution**, I want to receive an enrolment with the student's personal data, nationalities, prior education, legal representatives and payment details, so that I can process the enrolment without asking for the same information again.
+- As an **mbo institution**, I want to link an enrolment with work-based learning to a recognised training company, so that the student's workplace is registered with the enrolment.
+
+### The story
+
+1. **Publishing (autumn 2026).** Hogeschool Voorbeeld publishes its full-time bachelor's programme HBO-ICT (the *programme*) and the cohort starting in September 2027 (the *programme offering*).
+   The cohort has a numerus fixus of 200 places. First-year students can apply from 1 October 2026 to 15 January 2027.
+2. **The applicant.** Yasmine Benali was born on 18 March 2010 in Casablanca and has Moroccan and Canadian nationality.
+   She moved to Helmond in August 2025 with a residence permit. She left her lycée in Morocco without a diploma, and finishes havo at a school in Helmond in June 2027.
+   She will be 17 when the programme starts, so her parents are her legal representatives: her mother lives in Casablanca, her father in Toronto.
+3. **Applying (January 2027).** On 10 January 2027 Yasmine applies for the cohort. This creates her *enrolment*, with the state `pending`.
+4. **Selection (April 2027).** In the selection on 15 April 2027 she gets ranking number 87, so a place is available. She accepts it on 20 April, and the enrolment becomes `associated`.
+5. **Paying.** Yasmine pays the tuition fee for 2027-2028 herself, from her own Dutch account, with a digital direct debit mandate: €2,694.00 tuition plus €50.00 administration costs, in 10 instalments.
+6. **Starting (September 2027).** On 1 September 2027 Yasmine starts in the propaedeutic phase.
+
+Separately, the **training company** example shows Voorbeeld Techniek B.V. in Helmond, a company recognised for work-based learning. The mbo variant of the enrolment shows how a `bbl` enrolment refers to it.
 
 ## Programme (opleiding)
 
@@ -751,6 +786,17 @@ GET /persons/4f5a6b7c-9999-4e0f-8a1b-c2d3e4f5a6b7?consumer=consumer-aii
         ]
       }
     ],
+    "paymentDetails": {
+      "paymentMethod": "digital_mandate",
+      "payer": "student",
+      "accountType": "sepa",
+      "accountHolderName": "Y.N. Benali",
+      "iban": "NL91ABNA0417164300",
+      "mandateStatus": "active",
+      "paymentInInstalments": true,
+      "paymentSequenceNumber": "SL-2027-000987",
+      "paymentReference": "HV-2027-0001234"
+    },
     "legalRepresentatives": [
       {
         "relationType": "mother",
@@ -850,13 +896,18 @@ GET /persons/4f5a6b7c-9999-4e0f-8a1b-c2d3e4f5a6b7?consumer=consumer-aii
 | Vooropleiding: opleiding | `consumer.priorEducation[].programme`, with a `name`, a `code`, or both. Dutch programmes use `codeType: programme_code` (crebo or croho). |
 | Vooropleiding: datumUitslag, diplomaBehaald, eindresultaat | `consumer.priorEducation[].resultDate`, `diplomaObtained` (required), `finalResult` |
 | Vooropleiding: vakken | `consumer.priorEducation[].subjects[]`, each with `name` (required) and `result` |
+| Betaalwijze, Wie betaalt, Type betaalgegevens | `consumer.paymentDetails.paymentMethod`, `.payer`, `.accountType` |
+| Naam rekeninghouder, IBAN | `consumer.paymentDetails.accountHolderName`, `.iban` (SEPA accounts only) |
+| DIM-status | `consumer.paymentDetails.mandateStatus` |
+| Betaling in termijnen | `consumer.paymentDetails.paymentInInstalments` |
+| Betaalvolgnummer, Betaalkenmerk | `consumer.paymentDetails.paymentSequenceNumber`, `.paymentReference` |
 | Wettelijke vertegenwoordiger | `consumer.legalRepresentatives[]`, each with `personId` (expanded: `person`, a full `Person` with name and contact details) |
 | Type wettelijke vertegenwoordiger | `consumer.legalRepresentatives[].relationType`: `mother`, `father`, `guardian` or `other` |
 
 ## Enrolment (inschrijving)
 
 An enrolment is a `ProgrammeOfferingAssociation` between a person and a programme offering, with `role: student`.
-This example links the person and the programme offering from the examples above: Yasmine has accepted her place in the numerus fixus selection for the full-time HBO-ICT cohort 2027.
+This example links the person and the programme offering from the examples above: Yasmine has accepted her place in the numerus fixus selection for the full-time HBO-ICT cohort 2027, and pays the tuition fee for 2027-2028 in 10 instalments by direct debit.
 
 ```http
 GET /programme-offering-associations/6b7c8d9e-1111-4a2b-8c3d-e4f5a6b7c8d9?consumer=consumer-aii
@@ -894,7 +945,31 @@ GET /programme-offering-associations/6b7c8d9e-1111-4a2b-8c3d-e4f5a6b7c8d9?consum
       "placeAcceptedDateTime": "2027-04-20T10:05:00+02:00",
       "rankingAttempt": 1,
       "rankingAttemptDateTime": "2027-04-15T09:00:00+02:00"
-    }
+    },
+    "tuitionFeePayments": [
+      {
+        "organisationId": "1c2d3e4f-4444-4a5b-8c6d-7e8f90a1b2c3",
+        "academicSessionId": "2b3c4d5e-6f70-4a81-92b3-c4d5e6f70819",
+        "feePaid": false,
+        "fees": [
+          {
+            "costType": "tuition_fee",
+            "amount": "2694.00",
+            "currency": "EUR"
+          },
+          {
+            "costType": "administration_fee",
+            "amount": "50.00",
+            "currency": "EUR"
+          }
+        ],
+        "numberOfInstalments": 10,
+        "directDebit": {
+          "creditorId": "NL00ZZZ123456780000",
+          "mandateReference": "HV-2027-0001234"
+        }
+      }
+    ]
   }
 }
 ```
@@ -942,6 +1017,11 @@ For an mbo enrolment with work-based learning, the consumer also holds the learn
 | Moment beëindiging (maand), Beëindiging vanwege afstuderen, Beëindiging toelichting | `consumer.endMonth` (`YYYY-MM`), `consumer.endedByGraduation`, `consumer.endReason` |
 | Partnerinstelling notificatie, Status melding, Herinschrijving notificatie | `consumer.partnerInstitutionNotification`, `consumer.stateNotification`, `consumer.reEnrolmentNotification` |
 | Rangnummer plaats, Plaats beschikbaar, Plaats geaccepteerd (+ datumtijd), Rangnummer poging (+ datumtijd) | `consumer.numerusFixus`: `rankingNumber`, `placeAvailable`, `placeAccepted`, `placeAcceptedDateTime`, `rankingAttempt`, `rankingAttemptDateTime` |
+| Instelling, Collegejaar (collegegeld) | `consumer.tuitionFeePayments[].organisationId`, `consumer.tuitionFeePayments[].academicSessionId` |
+| Heeft betaald | `consumer.tuitionFeePayments[].feePaid` |
+| Te betalen bedrag, Administratiekosten | `consumer.tuitionFeePayments[].fees[]`, `Cost` objects with `costType: tuition_fee` and `costType: administration_fee` (added by this profile) |
+| Aantal betaaltermijnen | `consumer.tuitionFeePayments[].numberOfInstalments` (1 to 99) |
+| IncassantID, Kenmerk | `consumer.tuitionFeePayments[].directDebit.creditorId` and `.mandateReference`, always together |
 | Fixus notificatie, Rangnummer notificatie, Controle notificatie, Taaloverstijgend | on the programme offering consumer, not on the enrolment |
 | OpleidingAanmeldjaar | left out: the programme offering already identifies the cohort |
 
@@ -967,4 +1047,6 @@ For an mbo enrolment with work-based learning, the consumer also holds the learn
 - **Yes/no fields on the enrolment:** `studyChoiceCheckParticipation` and `additionalSupportRequested` are booleans for now. If they need more values, for example "exempt" for the study choice check, they become extensible enumerations.
 - **End month** (`endMonth`) is written as `YYYY-MM`, for example `2028-06`. Confirm that this matches the source data.
 - **Prior education** is in the AII consumer (`consumer.priorEducation`), because OEAPI v6 has no place for it. Institution and programme names are plain text, not language-tagged, and results are free text (a description or a grade). This could also be a proposed improvement for OEAPI.
+- **Tuition fee on the offering:** the programme offering example still uses `costType: total_costs` for the statutory tuition fee. With `tuition_fee` now available, the offering could use that value too.
+- **Payment details of the person:** the values of `mandateStatus` (DIM-status) still need to be agreed, for example with Studielink. For an account outside SEPA there is no field for the account number yet. `paymentSequenceNumber` and `paymentReference` identify a payment, so they may belong on the enrolment's `tuitionFeePayments` rather than on the person.
 - **Entry phase values** (`propaedeutic_phase`, `post_propaedeutic_phase`) are placeholders until the list of phases is agreed.
