@@ -1,0 +1,7 @@
+description: |
+  The additional elements of a consumer that may be provided, see the [documentation on support for specific consumers](https://oeapi.eu/v6.0/#/technical/consumers-and-profiles/) for further information about this mechanism.
+  In this profile, the consumer is `consumer-aii`.
+properties:
+  consumerKey:
+    example: consumer-aii
+  exampleProperty: null

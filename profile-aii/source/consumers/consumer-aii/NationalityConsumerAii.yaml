@@ -1,0 +1,63 @@
+type: object
+description: |
+  nationaliteit
+  One nationality of a person, with its period of validity and the document that proves it.
+required:
+  - nationality
+properties:
+  nationality:
+    $ref: '../../schemas/Nationality.yaml'
+  validFrom:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: |
+      ingangsdatumGeldigheidNationaliteit
+      The first day this nationality applies (inclusive), using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: "2004-03-12"
+  validTo:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: The day this nationality ceases to apply (exclusive), using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: null
+  personalNumber:
+    type:
+      - string
+      - 'null'
+    description: |
+      persoonsnummerNationaliteit
+      The personal identification number assigned by the country of this nationality, if any.
+    example: "8403125678"
+  document:
+    type:
+      - object
+      - 'null'
+    description: The identity document that proves this nationality.
+    properties:
+      documentNumber:
+        type:
+          - string
+          - 'null'
+        description: |
+          nationaliteitDocumentnummer
+          The number of the identity document.
+        example: "XR1234567"
+      issuingCountry:
+        oneOf:
+          - $ref: '../../schemas/Country.yaml'
+          - type: 'null'
+        description: |
+          nationaliteitLandVanUitgifte
+          The country that issued the document.
+      issueDate:
+        type:
+          - string
+          - 'null'
+        format: date
+        description: |
+          nationaliteitDatumVanUitgifte
+          The date the document was issued, using the `full-date` format as defined in RFC 3339 (section 5.6).
+        example: "2022-06-01"

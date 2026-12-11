@@ -1,0 +1,139 @@
+# Builds the AII profile (overlays + OEAPI submodule) and its documentation site, and publishes it
+# to the open-education-api.github.io repository, served at https://oeapi.eu:
+#
+#   push to main         ->  https://oeapi.eu/profiles/aii/oeapi-v6.0/unreleased/
+#   push to release/1.0  ->  https://oeapi.eu/profiles/aii/oeapi-v6.0/v1.0/
+#
+# The OEAPI version (oeapi-v6.0) is read from the OEAPI submodule (base/oeapi/source/spec.yaml),
+# so the URL always matches the OEAPI version the profile was built on.
+#
+# Pull requests are only built (as a check, including the validation of the examples), not published.
+#
+# Requirements (the same as the specification and documentation repositories):
+#   - the organisation variable OEAPI_APP_PUBLISH_CLIENT_ID and secret OEAPI_APP_PUBLISH_SECRET
+#     must be available to this repository;
+#   - the GitHub App must be installed on open-education-api.github.io.
+
+name: Documentation
+
+on:
+  push:
+    branches:
+      - main
+      - "release/*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Folder of this profile on the site: profiles/<PROFILE>/oeapi-v<OEAPI major.minor>/<profile version>
+  PROFILE: aii
+
+# Publications of this profile run one at a time.
+concurrency:
+  group: publish-profile-aii-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout (with the OEAPI submodule)
+        uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # OEAPI version from the submodule ("6.0-rc.3" -> oeapi-v6.0), and the profile version from the branch:
+      # main -> unreleased, release/1.0 -> v1.0. Pull requests build as unreleased.
+      - name: Determine the site folder
+        run: |
+          set -euo pipefail
+          OEAPI_VERSION=$(node -e '
+            const YAML = require("yaml");
+            const spec = YAML.parse(require("fs").readFileSync("base/oeapi/source/spec.yaml", "utf8"));
+            const match = /^(\d+)\.(\d+)/.exec(String(spec.info.version));
+            if (!match) { console.error("Cannot read the OEAPI version from base/oeapi/source/spec.yaml: " + spec.info.version); process.exit(1); }
+            console.log(match[1] + "." + match[2]);
+          ')
+          if [[ "${GITHUB_REF}" == refs/heads/release/* ]]; then
+            PROFILE_VERSION="v${GITHUB_REF_NAME#release/}"
+          else
+            PROFILE_VERSION="unreleased"
+          fi
+          SITE_PATH="profiles/${PROFILE}/oeapi-v${OEAPI_VERSION}/${PROFILE_VERSION}"
+          echo "SITE_PATH=${SITE_PATH}" >> "$GITHUB_ENV"
+          echo "Site path: /${SITE_PATH}"
+
+      # Merges the overlays, bundles the profile spec, validates the examples and builds the static site.
+      # Stops here when an example doesn't match the profile specification.
+      - name: Build profile and documentation
+        run: npm run build
+        env:
+          ZUDOKU_PUBLIC_BASEPATH: /${{ env.SITE_PATH }}
+
+      # ---- Publish (not for pull requests) ----
+
+      - name: Create GitHub App installation token
+        if: github.event_name != 'pull_request'
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.OEAPI_APP_PUBLISH_CLIENT_ID }}
+          private-key: ${{ secrets.OEAPI_APP_PUBLISH_SECRET }}
+          owner: open-education-api
+          repositories: |
+            open-education-api.github.io
+
+      - name: Checkout publication repository (open-education-api.github.io)
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v6
+        with:
+          repository: open-education-api/open-education-api.github.io
+          token: ${{ steps.app-token.outputs.token }}
+          path: target
+
+      # Only this profile's version folder is replaced; everything else on the site is left alone.
+      - name: Sync the site to its folder
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          mkdir -p "target/${SITE_PATH}"
+          rsync -a --delete "dist/${SITE_PATH}/" "target/${SITE_PATH}/"
+
+      # Other repositories also push to the publication repository, so rebase and retry if a push is rejected.
+      - name: Commit and push if there are changes
+        if: github.event_name != 'pull_request'
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          cd target
+          if ! git status --porcelain | grep -q .; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish profile ${PROFILE}: ${SITE_PATH}"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing on the latest version and retrying."
+            git pull --rebase
+          done
+          echo "::error::Could not push to open-education-api.github.io after 3 attempts."
+          exit 1

@@ -1,0 +1,18 @@
+type: string
+description: |
+  The type of cost. This is an *extensible enumeration*.
+
+  The following values are defined in the specification:
+    
+    - stap_eligible: costs for which a student may receive STAP funding
+    - total_costs: the total amount a student is required to pay to participate in this offering
+    - tuition_fee: the tuition fee (collegegeld), excluding administration costs. Added by the AII profile.
+    - administration_fee: costs an institution charges on top of the tuition fee (administratiekosten). Added by the AII profile.
+
+  Implementations may add additional values beyond those listed above, provided they do not overlap in meaning with existing values.
+x-oeapi-extensible-enum:
+  - stap_eligible
+  - total_costs
+  - tuition_fee
+  - administration_fee
+example: total_costs

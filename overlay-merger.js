@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+
 /**
  * OEAPI overlay merger.
  *
@@ -203,9 +207,6 @@ function mergeOneOfSchema(base, overlay, document) {
   return merge(base, overlay, document);
 }
 
-const fs = require("node:fs");
-const path = require("node:path");
-const YAML = require("yaml");
 
 /**
  * The first command-line argument is the profile directory.

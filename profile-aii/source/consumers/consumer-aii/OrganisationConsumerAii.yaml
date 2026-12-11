@@ -1,0 +1,45 @@
+type: object
+required:
+  - consumerKey
+description: AII add-on attributes to an organisation, used for training companies (leerbedrijven)
+properties:
+  consumerKey:
+    type: string
+    description: The key of the AII consumer.
+    const: consumer-aii
+    example: consumer-aii
+  recordState:
+    type:
+      - string
+      - 'null'
+    description: |
+      The state of this record, not of the organisation itself. Proposed for the OEAPI core in ADR 0008; held in the consumer until then.
+
+      - active: The record is present and in use
+      - inactive: The record is present but not in use. Clients should keep it.
+      - deleted: The record has been, or is about to be, removed. Clients may remove it.
+
+      This is an extensible enumeration. Use the prefix `x-` for custom values.
+    x-oeapi-extensible-enum:
+      - active
+      - inactive
+      - deleted
+    example: active
+  recognitionContactPersonId:
+    type:
+      - string
+      - 'null'
+    format: uuid
+    description: |
+      contactpersoonErkenning
+      The person to contact about the recognition of this training company. Refers to a `Person`, which holds the contact details.
+    example: 7c8d9e0f-5555-4b6c-9d7e-8f90a1b2c3d4
+  secondContactPersonId:
+    type:
+      - string
+      - 'null'
+    format: uuid
+    description: |
+      tweedeContactpersoon
+      A second contact person for this training company. Refers to a `Person`.
+    example: 8d9e0f1a-6666-4c7d-8e9f-90a1b2c3d4e5

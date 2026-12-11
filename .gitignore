@@ -32,7 +32,6 @@ styles/
 # =========================
 dist/
 node_modules/
-package-lock.json
 
 # =========================
 # Vacuum
@@ -43,5 +42,6 @@ vacuum-*
 # Generated and node files
 # =========================
 generated/
-package-lock.json
-package.json
+build/
+public/profile-aii.yaml
+public/profile-aii.json

@@ -1,0 +1,5 @@
+properties:
+  consumer:
+    oneOf:
+      - $ref: '../consumers/consumer-aii/OrganisationConsumerAii.yaml'
+      - type: 'null'

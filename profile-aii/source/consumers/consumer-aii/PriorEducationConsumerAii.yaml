@@ -1,0 +1,118 @@
+type: object
+description: |
+  vooropleiding
+  An education the person followed before, for example a secondary school diploma.
+required:
+  - institution
+  - programme
+  - diplomaObtained
+properties:
+  startDate:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: |
+      vanaf
+      The first day of this education, using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: "2021-09-01"
+  endDate:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: |
+      totEnMet
+      The last day of this education (inclusive), using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: "2027-06-30"
+  institution:
+    type: object
+    description: |
+      instelling
+      The institution where the person followed this education, given by its name, its code, or both.
+      For Dutch institutions, use `codeType: institution_code` (formerly BRIN).
+    anyOf:
+      - required:
+          - name
+      - required:
+          - code
+    properties:
+      name:
+        type:
+          - string
+          - 'null'
+        description: The name of the institution.
+        example: Lycée Al Khansaa
+      code:
+        oneOf:
+          - $ref: '../../schemas/IdentifierEntry.yaml'
+          - type: 'null'
+        description: The code of the institution.
+  programme:
+    type: object
+    description: |
+      opleiding
+      The education the person followed, given by its name, its code, or both.
+      For Dutch programmes, use `codeType: programme_code` (for example a crebo or croho code).
+    anyOf:
+      - required:
+          - name
+      - required:
+          - code
+    properties:
+      name:
+        type:
+          - string
+          - 'null'
+        description: The name of the education.
+        example: Baccalauréat Sciences Mathématiques
+      code:
+        oneOf:
+          - $ref: '../../schemas/IdentifierEntry.yaml'
+          - type: 'null'
+        description: The code of the education.
+  resultDate:
+    type:
+      - string
+      - 'null'
+    format: date
+    description: |
+      datumUitslag
+      The date the final result was announced, using the `full-date` format as defined in RFC 3339 (section 5.6).
+    example: "2027-07-05"
+  diplomaObtained:
+    type: boolean
+    description: |
+      diplomaBehaald
+      Indicates whether the person obtained the diploma for this education.
+    example: true
+  finalResult:
+    type:
+      - string
+      - 'null'
+    description: |
+      eindresultaat
+      The final result, as a description or a final grade.
+    example: "16,4 / 20"
+  subjects:
+    type:
+      - array
+      - 'null'
+    description: |
+      vakken
+      The subjects of this education, each with its result.
+    items:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: The name of the subject.
+          example: Mathématiques
+        result:
+          type:
+            - string
+            - 'null'
+          description: The result for this subject, as a description or a grade.
+          example: "17 / 20"

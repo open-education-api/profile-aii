@@ -1,5 +1,5 @@
 profileName: profile-aii
-profileVersion: v1.0
+profileVersion: v0.1
 oeapi:
   oeapiPath: ../base/oeapi
   oeapiMinVersions:
@@ -9,3 +9,25 @@ oeapi:
 consumers:
   - consumerName: consumer-aii
     path: source/consumers/consumer-aii
+
+# Which parts of the OEAPI this profile uses. The build keeps only the endpoints with these tags,
+# the schemas they use, and the model pages of those schemas. Leave out `include` to keep everything.
+# A schema that is still referenced keeps its model page, even if its endpoints are left out (such as Document,
+# which a programme offering association's result can contain).
+include:
+  tags:
+    # Documentation pages
+    - security
+    - data_model
+    # Endpoints
+    - service metadata
+    - academic sessions
+    - learning outcomes
+    - organisations
+    - persons
+    - programmes
+    - programme offerings
+    - programme offering associations
+  # Schemas this profile adds itself, which get their own page under Models.
+  models:
+    - Location

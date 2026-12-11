@@ -1,0 +1,45 @@
+name: Request profile publication
+
+on:
+  push:
+    branches:
+      - "release/*"
+      - "main"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  request-publication:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Create a GitHub App token with Actions write access
+      # to the publication repository.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.OEAPI_APP_PUBLISH_PROFILE_CLIENT_ID }}
+          private-key: ${{ secrets.OEAPI_APP_PUBLISH_PROFILE_SECRET }}
+          owner: open-education-api
+          repositories: open-education-api.github.io
+          permission-actions: write
+
+      # Trigger the central publication workflow with the
+      # source branch and exact commit SHA.
+      - name: Request publication
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          gh workflow run publish-profile.yaml \
+            --repo open-education-api/open-education-api.github.io \
+            --ref main \
+            -f branch="$SOURCE_BRANCH" \
+            -f sha="$SOURCE_SHA"
+            
