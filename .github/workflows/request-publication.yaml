@@ -40,6 +40,7 @@ jobs:
           gh workflow run publish-profile.yaml \
             --repo open-education-api/open-education-api.github.io \
             --ref main \
+            -f repository="${GITHUB_REPOSITORY#*/}" \
             -f branch="$SOURCE_BRANCH" \
             -f sha="$SOURCE_SHA"
             
