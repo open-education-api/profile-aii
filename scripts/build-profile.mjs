@@ -137,7 +137,7 @@ writeFileSync(jsonFile, JSON.stringify(spec, null, 2));
 writeFileSync(yamlFile, YAML.stringify(spec, { lineWidth: 0 }));
 
 // 4. Apply the same Zudoku preprocessing as the main OEAPI site.
-run("node", ["base/oeapi/preprocess_zudoku.js", jsonFile, join(buildDir, `${name}.zudoku.json`)]);
+run("node", ["base/oeapi/scripts/preprocess_zudoku.js", jsonFile, join(buildDir, `${name}.zudoku.json`)]);
 
 // 4b. Show extensible enums as allowed values on the site.
 //     The OEAPI renamed x-ooapi-extensible-enum to x-oeapi-extensible-enum (release/6.0, December 2026).
