@@ -30,7 +30,7 @@ const config: ZudokuConfig = {
   },
 
   docs: {
-    files: ["/docs/**/*.mdx"],
+    files: ["/index.mdx", "/docs/**/*.mdx"],
   },
 
   navigation: [

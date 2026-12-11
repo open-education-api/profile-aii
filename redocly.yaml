@@ -1,0 +1,12 @@
+extends:
+  - ./base/oeapi/redocly-shared.yaml
+
+apis:
+  main:
+    root: ./profile-aii/generated/spec.yaml
+
+decorators:
+  remove-unused-components: on
+
+ignore:
+  - "oeapi*"
