@@ -33,6 +33,7 @@ const config: ZudokuConfig = {
   },
 
   docs: {
+    home: "/index",
     files: ["/index.mdx", "/docs/**/*.mdx"],
   },
 
