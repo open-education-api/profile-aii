@@ -23,17 +23,13 @@ const config: ZudokuConfig = {
   basePath: process.env.ZUDOKU_PUBLIC_BASEPATH ?? "/profile-aii",
   prerender: false,
 
-  redirects: [
-    { from: "/", to: "/index/" },
-    { from: "/index", to: "/index/" }
-  ],
+  redirects: [{ from: "/", to: "/index" }],
 
   site: {
     title: "OEAPI profile AII",
   },
 
   docs: {
-    home: "/index",
     files: ["/index.mdx", "/docs/**/*.mdx"],
   },
 
