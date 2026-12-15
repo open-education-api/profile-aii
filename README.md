@@ -166,10 +166,10 @@ git commit -m "Move to OEAPI v6.1"
 | Event | Result |
 |---|---|
 | Pull request | Build only, as a check (including the examples). Nothing is published. |
-| Push to `main` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/unreleased/` |
-| Push to `release/0.1` | Published at `https://oeapi.eu/profiles/aii/oeapi-v6.0/v0.1/` |
+| Push to `main` | Published at `https://oeapi.eu/specification/consumers-and-profiles/profile-aii/unreleased/` |
+| Push to `release/0.1` | Published at `https://oeapi.eu/specification/consumers-and-profiles/profile-aii/unreleased/v0.1/` |
 
-The URL has the form `profiles/<profile>/oeapi-v<OEAPI version>/<profile version>/`:
+The URL has the form `consumers-and-profiles/profile-<profile name>/<profile version>`:
 
 - **OEAPI version:** a profile is built on one OEAPI version, so profiles for different OEAPI versions can exist side by side. The workflow reads it from the OEAPI submodule (`info.version` in `base/oeapi/source/spec.yaml`, for example `6.0-rc.3` becomes `oeapi-v6.0`). Moving the submodule to a new OEAPI version therefore publishes to a new folder.
 - **Profile version:** `unreleased` for `main`, and `v<version>` for a `release/<version>` branch.
